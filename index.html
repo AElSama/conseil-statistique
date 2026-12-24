@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Abderrahman El Samalouty, statisticien</title>
+<meta name="claude:search" content="Site vitrine d'un statisticien indépendant : offres, trois démonstrations interactives sur données fictives (plan de sondage, enquête redressée, tableau de bord), déroulé d'une mission, parcours et contact. Le visiteur tire des échantillons sur une carte topographique imaginaire bleu et ivoire, avec des points magenta. Portfolio, page de conseil.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Statisticien et formateur : plans de sondage, traitement d'enquêtes, relecture statistique, tableaux de bord, formation R et Python.">
+<!-- Version de travail : retirer la ligne suivante au moment de la mise en ligne. -->
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="nom" href="#accueil">Abderrahman El Samalouty</a>
+  <nav aria-label="Sections">
+    <a href="#offres">Offres</a><a href="#demos">Démonstrations</a><a href="#deroule">Déroulé</a><a href="#doctorants">Doctorants</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+  <svg id="carte" viewBox="345 25 835 670" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Carte d'un territoire imaginaire de 1 500 foyers, dont un échantillon tiré au hasard"></svg>
+  <div class="panneau">
+    <h1>Un statisticien pour vos enquêtes et vos données</h1>
+    <p>Combien de personnes interroger, que disent vraiment les réponses, avec quelle marge d'erreur : j'y réponds par une mission courte, à distance, au forfait.</p>
+    <p class="actions"><a class="bouton" href="#contact">Décrire votre besoin</a> <a href="#demos">Voir les démonstrations</a></p>
+    <div class="tirage">
+      <label for="taille">Foyers interrogés au hasard : <output id="taille-v" for="taille"></output></label>
+      <input id="taille" type="range" min="50" max="600" step="50" value="150">
+      <div class="axe" id="hero-axe" aria-hidden="true"></div>
+      <p id="hero-texte" aria-live="polite"></p>
+      <button id="tirer" type="button">Tirer un autre échantillon</button>
+      <small>Territoire imaginaire, 1 500 foyers fictifs. Point plein : foyer interrogé, favorable. Cercle : interrogé, non favorable.</small>
+    </div>
+  </div>
+</section>
+
+<section class="bande" id="offres">
+  <h2>Sept missions, chacune avec un livrable défini</h2>
+  <p>La durée est indicative. Le devis fixe un prix au forfait une fois le besoin précisé.</p>
+  <table class="stack">
+    <thead><tr><th>Mission</th><th>Vous recevez</th><th>Vous fournissez</th><th>Durée</th></tr></thead>
+    <tbody>
+      <tr><td>Plan de sondage, taille d'échantillon</td><td>Une note de 2 à 4 pages et le code</td><td>L'objectif, la précision voulue, la population</td><td>0,5 à 2 jours</td></tr>
+      <tr><td>Relecture statistique</td><td>Un avis écrit, les corrections classées par gravité</td><td>L'article ou le rapport, les données si possible</td><td>0,5 à 1,5 jour</td></tr>
+      <tr><td>Nettoyage et contrôle de données</td><td>Une base propre et le journal des corrections</td><td>Le fichier et le dictionnaire des variables</td><td>1 à 3 jours</td></tr>
+      <tr><td>Traitement d'enquête</td><td>Les tableaux, le redressement, une note de résultats</td><td>Le questionnaire, la base, les chiffres de la population</td><td>2 à 5 jours</td></tr>
+      <tr><td>Analyse ou modélisation ciblée</td><td>Un rapport court et le code</td><td>Une question précise et les données</td><td>2 à 5 jours</td></tr>
+      <tr><td>Tableau de bord simple</td><td>Un outil Power BI ou Shiny et son mode d'emploi</td><td>Les indicateurs, la source, les utilisateurs</td><td>2 à 5 jours</td></tr>
+      <tr><td>Formation courte</td><td>Les supports, les exercices, l'animation</td><td>Le public, son niveau, les objectifs</td><td>1 à 2 jours, plus la préparation</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="terre" id="demos">
+<section class="bande">
+  <h2>Trois démonstrations, une même histoire</h2>
+  <p>Un réseau de médiathèques veut savoir si ses 8 000 usagers souhaitent une ouverture le dimanche. <strong>Le réseau est imaginaire et toutes les données sont fictives</strong> : ce ne sont pas des travaux réalisés pour un client.</p>
+</section>
+
+<section class="bande demo" id="demo-sondage">
+  <div>
+    <h3>Combien d'usagers faut-il interroger ?</h3>
+    <p class="cle"><b id="s-n"></b> réponses nécessaires</p>
+    <p id="s-texte" aria-live="polite"></p>
+    <div class="champs">
+      <label for="s-pop">Population<input id="s-pop" type="number" min="50" max="10000000" step="50" value="8000"></label>
+      <label for="s-marge">Marge d'erreur voulue, en points<input id="s-marge" type="number" min="1" max="15" step="0.5" value="4"></label>
+      <label for="s-conf">Niveau de confiance<select id="s-conf"><option value="1.644854">90 %</option><option value="1.959964" selected>95 %</option><option value="2.575829">99 %</option></select></label>
+      <label for="s-taux">Taux de réponse attendu, en %<input id="s-taux" type="number" min="1" max="100" step="1" value="30"></label>
+    </div>
+  </div>
+  <figure>
+    <figcaption>Marge d'erreur selon le nombre de réponses, en points</figcaption>
+    <div class="graphe"><svg id="s-graphe" role="img" aria-label="Courbe de la marge d'erreur selon le nombre de réponses"></svg></div>
+    <details><summary>Méthode et limites</summary><p>Sondage aléatoire simple sans remise, proportion supposée de 50 %, le cas le plus prudent. Un tirage par grappes, des strates ou des sous-groupes à comparer changent la taille nécessaire. Inviter plus de monde ne corrige pas le biais dû à ceux qui ne répondent pas : c'est l'objet de la démonstration suivante.</p></details>
+  </figure>
+</section>
+
+<section class="bande demo" id="demo-enquete">
+  <div>
+    <h3>Les réponses reçues sont-elles représentatives ?</h3>
+    <p class="cle"><b id="e-p"></b> favorables après redressement</p>
+    <p id="e-texte" aria-live="polite"></p>
+    <fieldset><legend>Redresser sur</legend>
+      <label for="e-age"><input id="e-age" type="checkbox" checked> l'âge</label>
+      <label for="e-vis"><input id="e-vis" type="checkbox" checked> la fréquence de visite</label>
+    </fieldset>
+    <div id="e-inter" class="inter"></div>
+  </div>
+  <figure>
+    <figcaption>Part de chaque groupe : <i class="p brun"></i> parmi les 640 répondants <i class="p rose"></i> parmi les 8 000 usagers</figcaption>
+    <div id="e-barres" class="barres"></div>
+    <details><summary>Poids, méthode et limites</summary>
+      <table><thead><tr><th>Âge</th><th>Visite mensuelle</th><th>Moins souvent</th></tr></thead><tbody id="e-poids"></tbody></table>
+      <p>Chaque case donne le poids d'un répondant. Calage sur marges par itérations. L'intervalle à 95 % utilise l'approximation de Kish, qui tient compte de l'inégalité des poids. Le redressement corrige l'âge et la fréquence de visite, rien d'autre : si les non-répondants diffèrent sur un autre point, un biais demeure.</p></details>
+  </figure>
+</section>
+
+<section class="bande demo" id="demo-suivi">
+  <div>
+    <h3>Comment suivre l'activité sans se tromper ?</h3>
+    <p class="cle"><b id="t-evo"></b> <span id="t-quoi"></span></p>
+    <p id="t-texte" aria-live="polite"></p>
+    <div class="champs">
+      <label for="t-site">Site<select id="t-site"><option value="">Tous les sites</option><option>Centre</option><option>Gare</option><option>Plateau</option></select></label>
+      <label for="t-mes">Indicateur<select id="t-mes"><option value="visites">Visites</option><option value="prets">Prêts</option></select></label>
+    </div>
+  </div>
+  <figure>
+    <figcaption id="t-titre"></figcaption>
+    <div class="graphe"><svg id="t-graphe" role="img" aria-label="Courbes mensuelles 2024 et 2025, détail dans le tableau"></svg></div>
+    <details><summary>Voir les chiffres</summary>
+      <table><thead><tr><th>Mois</th><th>2024</th><th>2025</th></tr></thead><tbody id="t-table"></tbody></table></details>
+  </figure>
+</section>
+</div>
+
+<section class="bande" id="deroule">
+  <h2>De votre question au livrable</h2>
+  <ol class="etapes">
+    <li><h3>Cadrage</h3><p>Cinq questions au plus et un appel de 20 minutes. Je reformule votre besoin, vous le confirmez.</p></li>
+    <li><h3>Devis</h3><p>Un forfait, les livrables, les hypothèses et ce qui n'est pas compris.</p></li>
+    <li><h3>Réalisation</h3><p>Contrôle des données, puis analyse. Tout écart avec le plan vous est signalé.</p></li>
+    <li><h3>Livraison</h3><p>La réponse à votre question en premier, puis la méthode, les limites et le code.</p></li>
+  </ol>
+  <div class="regles">
+    <h3>Ce que vous pouvez attendre</h3>
+    <ul>
+      <li>Chaque estimation est donnée avec son incertitude.</li>
+      <li>Chaque ligne exclue de vos données est comptée et expliquée.</li>
+      <li>Je travaille de préférence sur des fichiers sans noms ni identifiants.</li>
+      <li>Vos données ne sont confiées à un outil d'intelligence artificielle qu'avec votre accord écrit.</li>
+      <li>Je ne promets jamais un résultat, et je ne cache pas une limite.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="mer" id="doctorants"><div class="bande deux">
+  <div>
+    <h2>Doctorants : un appui en statistique, R et Python</h2>
+    <p>Vous préparez votre collecte, ou vous hésitez sur la bonne méthode d'analyse ? Vous gardez la main sur vos analyses, vos conclusions et la rédaction. Je vous demande d'en informer votre directeur ou directrice de thèse.</p>
+  </div>
+  <dl>
+    <dt>Plan d'analyse statistique</dt><dd>Hypothèses, taille d'échantillon, choix des tests, dans une note de 2 à 4 pages.</dd>
+    <dt>Relecture statistique</dt><dd>Un avis écrit sur la méthode et les résultats, avec les corrections classées par gravité.</dd>
+    <dt>Formation R ou Python</dt><dd>En individuel ou en groupe, avec des exercices sur des données proches de votre thèse.</dd>
+  </dl>
+</div></section>
+
+<section class="bande deux" id="parcours">
+  <div>
+    <h2>Statisticien, data scientist et formateur</h2>
+    <p>Basé à Sceaux. Je travaille en français, en anglais et en arabe.</p>
+    <p>R, Python, SQL, SAS, Power BI, Tableau, R Shiny, Leaflet, ArcGIS.</p>
+  </div>
+  <dl>
+    <dt>Indépendant, depuis 2020</dt><dd>Études de prévalence, traitement d'enquêtes, formation.</dd>
+    <dt>Agence de l'eau Seine-Normandie, 2021 à 2022</dt><dd>Évaluation statistique, visualisation, cartes.</dd>
+    <dt>Stages chez Sanofi Pasteur et Météo-France</dt><dd>Taille d'échantillon d'essais cliniques ; spatialisation et krigeage.</dd>
+    <dt>Enseignement</dt><dd>Paris-Panthéon-Assas, Sciences Po Reims, Toulouse Business School, École IT, TSE.</dd>
+    <dt>Formation</dt><dd>Master Statistique et économétrie (TSE), master Mathématiques appliquées (Toulouse 3), programme El Karoui.</dd>
+  </dl>
+</section>
+
+<section class="terre" id="contact"><div class="bande deux">
+  <div>
+    <h2>Décrivez votre besoin en trois lignes</h2>
+    <p>Remplissez ce que vous savez, copiez le message, puis envoyez-le à l'adresse ci-dessous. Ne joignez pas encore de données.</p>
+    <p class="mail">[Adresse e-mail à compléter]</p>
+  </div>
+  <form id="besoin">
+    <label for="b-question">La question à trancher<textarea id="b-question" rows="2" placeholder="Quelle décision allez-vous prendre avec le résultat ?"></textarea></label>
+    <label for="b-donnees">Les données disponibles<textarea id="b-donnees" rows="2" placeholder="Format, nombre de lignes, origine, ou « rien encore »"></textarea></label>
+    <label for="b-date">La date limite<input id="b-date" type="text" placeholder="Par exemple : fin mars"></label>
+    <button type="submit">Copier le message</button>
+    <p id="b-etat" role="status"></p>
+    <textarea id="b-message" rows="8" readonly hidden aria-label="Message à copier"></textarea>
+  </form>
+</div></section>
+</main>
+
+<footer class="bande">
+  <p><strong>Mentions légales.</strong> Abderrahman El Samalouty, EI. Adresse : [à compléter]. SIREN : [à compléter]. Contact : [à compléter]. Hébergeur : [à compléter].</p>
+  <p>Ce site n'utilise ni cookie, ni mesure d'audience. Ce que vous saisissez reste dans votre navigateur. Données des démonstrations : fictives.</p>
+</footer>
+<script src="donnees.js"></script>
+<script src="scripts.js"></script>
+</body>
+</html>
